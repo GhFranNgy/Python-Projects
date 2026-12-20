@@ -191,3 +191,32 @@ This folder contains exercises on reading and writing files.
   - Load library once at start
   - Display menu, validate input with try/except ValueError
   - Loop until exit
+
+08_07_RunLogAnalyzer
+- Set up file paths
+  - Use os.path to get script directory and create runs.txt and summary.txt paths
+- Initialize tracking lists
+  - dates, distances, times as parallel lists to store parsed run records
+- Define load_file()
+  - Open runs.txt and read all lines
+  - Track line count manually for error reporting
+  - Strip whitespace, split each line by ",", skip blank or malformed lines
+  - Convert distance and time to float, catch ValueError and print warning with line number
+  - Append valid values to dates, distances, and times lists
+- Define processing()
+  - Calculate total_runs, total_distance, and average_distance (rounded to 2 decimals)
+  - Compute paces (time / distance) for each run and store in paces list
+  - Find fastest_pace using min() and locate matching index to get fastest_pace_date
+  - Filter runs with distance >= 4.2 km by looping over distances and collecting matching dates
+  - Build and return formatted report list
+- Define write_report(report)
+  - Print report lines to console
+  - Write report list to summary.txt using writelines()
+- Define append_run(date, distance, time)
+  - Open runs.txt in "a" mode and append new entry on a new line
+- Main flow
+  - load_file() → write_report(processing())
+  - Loop asking user to add a new run (y/n)
+  - On "y": prompt for date, distance, time with ValueError handling, call append_run()
+  - On "n": print closing message and exit
+  - On invalid input: print warning and retry

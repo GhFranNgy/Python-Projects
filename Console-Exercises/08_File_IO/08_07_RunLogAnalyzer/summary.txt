@@ -1,0 +1,10 @@
+Total runs logged: 8
+Total distance: 41.39
+Average distance: 5.17
+Fastest run: 1234 | 1.0
+Every run over 4,2km:
+	1001-02-11
+	2026-11-21
+	2026-12-05
+	2026-12-12
+	1234
